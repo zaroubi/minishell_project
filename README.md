@@ -1,91 +1,41 @@
-Minishell - 42 Project
-Overview
+# Minishell
 
-Minishell is a simplified Unix shell created as a project at 42 school. It replicates basic shell functionalities such as command parsing, execution, environment variable management, redirections, and built-in commands.
+A simplified Unix shell implemented in C as a 42 project.
 
-Features
+## Features
 
-Execute simple commands with arguments
+- Command parsing and tokenization
+- Environment variable expansion
+- Single and double quote handling
+- Pipes and input/output redirections
+- External command execution
+- Signal handling
+- Garbage collection for project-owned allocations
+- Built-in commands: `cd`, `echo`, `pwd`, `export`, `unset`, `env`, and `exit`
 
-Support for built-in commands:
+## Build
 
-cd
+Requirements: `cc`, `make`, and GNU Readline development files.
 
-echo
-
-pwd
-
-export
-
-unset
-
-env
-
-exit
-
-Handle environment variables
-
-Support for input/output redirections (>, <, >>)
-
-Support for pipes (|)
-
-Signal handling (e.g., Ctrl+C)
-
-Quoting and escaping rules
-
-Installation
-
-Clone the repository and compile the project:
-
-git clone https://github.com/zel-khar/minihell_project.git minishell
-cd minishell
+```bash
+cd mini
 make
+```
 
-Usage
+This creates the `minishell` executable.
 
-Run the minishell executable:
+## Run
 
+```bash
+cd mini
 ./minishell
+```
 
+The shell supports typical commands and pipelines, for example:
 
-You can then enter commands just like in a normal shell.
-
-Project Structure
-
-src/ - Source code files
-
-includes/ - Header files
-
-Makefile - Compilation rules
-
-README.md - Project documentation
-
-How It Works
-
-Parsing: User input is parsed into commands and tokens, respecting quotes and escapes.
-
-Execution: Built-in commands are executed internally; others use execve to run programs.
-
-Redirection: Input/output redirections are handled via file descriptors.
-
-Pipes: Commands separated by pipes are connected using pipe system calls.
-
-Environment: Maintains a list of environment variables for execution context.
-
-Known Limitations
-
-No support for advanced shell features like job control or scripting
-
-Limited error handling in some edge cases
-
-Does not support all shell built-ins from bash or zsh
-
-Resources
-
-42 School Minishell Subject
-
-POSIX Shell Command Language
-
-Author
-
-zel-khar
+```text
+echo "hello" | cat
+export NAME=42
+echo $NAME
+cat < input.txt > output.txt
+```
